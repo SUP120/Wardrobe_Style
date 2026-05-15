@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">FitScan</string>
+    <string name="tagline">Your AI wardrobe companion</string>
+    <string name="sign_in">Sign In</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="email_hint">Email address</string>
+    <string name="password_hint">Password</string>
+    <string name="name_hint">Your name</string>
+    <string name="scan_clothing">Scan Clothing</string>
+    <string name="my_closet">My Closet</string>
+    <string name="profile">Profile</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="camera_permission_required">Camera permission is required to scan clothing items.</string>
+    <string name="notification_permission_required">Enable notifications to receive your daily outfit reminder.</string>
+</resources>

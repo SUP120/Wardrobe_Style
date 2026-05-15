@@ -1,0 +1,227 @@
+1. Project Overview
+1.1  What is FitScan?
+FitScan is an AI-powered wardrobe companion app built for Android. It solves the universal daily frustration of "I have nothing to wear" by scanning your existing clothes, building a smart digital closet, and suggesting the best outfit combination every morning based on your occasion and the weather.
+
+The product is built around a simple three-step daily loop: scan your clothes once, pick your occasion each morning, and receive an AI-generated outfit suggestion from what you already own. Users never need to buy anything new — the app makes existing wardrobes feel fresh.
+
+1.2  The Problem
+Most people own far more clothes than they actually wear. Research consistently shows that the average person uses only 20% of their wardrobe regularly. The remaining 80% sits unworn — not because people dislike those clothes, but because they forget about them, or do not know how to combine them well.
+
+Existing wardrobe apps are either too complex (requiring manual cataloguing), too expensive, or not designed for Indian users and usage patterns. No current solution combines effortless scanning, daily habit formation, and AI outfit intelligence into a single product.
+
+Pain Point	How FitScan Solves It
+20 minutes wasted every morning choosing an outfit	One-tap daily outfit suggestion tailored to occasion and weather
+Forgotten clothes that were never worn again after purchase	Wear-tracking surfaces unworn items with gentle daily nudges
+No idea how to combine items in different ways	AI explains why each combination works with a one-line style tip
+Existing apps are too complex or English/Western-focused	Simple, fast UI designed for Indian users from day one
+No motivation to open a wardrobe app daily	Morning push notification + shareable OOTD card creates a daily ritual
+
+1.3  The Solution
+FitScan delivers value through four core product pillars:
+
+•	Point your camera at any clothing item. Gemini Vision AI identifies the type, color, pattern, and formality level automatically. Your closet builds itself. Wardrobe Scanner:
+•	Every morning, choose your occasion (Work / Date / Casual / Gym). FitScan picks the best three-item combination from your own wardrobe, adjusted for today's weather. Daily Outfit Suggestions:
+•	One tap generates a shareable Outfit of the Day card — a polished visual with your outfit, a style tip, and the FitScan brand. Shared on Instagram and WhatsApp, it is also the app's main growth engine. OOTD Card:
+•	Every time you log an outfit as worn, FitScan learns. It tracks what you reach for versus what sits untouched, and surfaces forgotten favourites. Wear Intelligence:
+
+2. Goals & Success Metrics
+2.1  Stage 1 Goals
+Stage 1 has three specific goals, ordered by priority:
+
+•	A user should go from first app open to their first outfit suggestion in under 3 minutes. Speed of first value is the most important metric for a new app. Core loop delivery:
+•	Users need a reason to open the app every single morning. The morning occasion picker, push notification, and outfit suggestion are all designed around creating this ritual. Daily habit formation:
+•	Every OOTD card shared on Instagram or WhatsApp must include the FitScan brand. Word-of-mouth sharing is the primary acquisition channel for Stage 1 — paid ads are a Stage 2 investment. Organic growth mechanic:
+
+2.2  Success Metrics
+Metric	Month 3 Target	Month 6 Target
+Total registered users	500	2,000
+Daily Active Users / Monthly Active Users	30%	45%
+Average items scanned per user	15	25
+OOTD cards shared per month	1,000	8,000
+Pro subscribers (₹199/month)	50	300
+App Store rating	4.2 or above	4.5 or above
+Monthly infrastructure cost	Under ₹500	Under ₹2,000
+
+3. Target Users
+3.1  Primary — College Students (18–24)
+This segment is the primary launch target. College students in Tier 1 and Tier 2 Indian cities own a growing wardrobe (often gifted or impulse-bought), are active on Instagram, and feel strong social pressure to look good every day. They have high tech literacy and very low willingness to pay — but they share content aggressively, making them ideal for organic growth.
+
+Why students first?
+A college student who shares one OOTD card is worth more in Stage 1 than a paying professional. The sharing mechanic is the growth engine. Monetise the professional segment next.
+
+3.2  Secondary — Young Professionals (24–32)
+Young professionals in metros have more clothes, more occasions to dress for, and higher willingness to pay. They are time-poor and decision-fatigued. A working professional who pays ₹199/month is the core revenue unit once the product has found its footing with students.
+
+3.3  User Needs Summary
+Need	Student	Professional
+Quick daily outfit decision	High	Very High
+Style credibility on social media	Very High	Medium
+Wardrobe analytics and tracking	Low	High
+Weather-aware suggestions	Medium	High
+Willingness to pay	Low	High
+Likelihood to share OOTD cards	Very High	Medium
+
+4. Feature Scope — Stage 1
+Scope principle
+Stage 1 builds only what is needed for the core daily loop: Scan a clothing item → Store it → Suggest an outfit → Share the result. Every feature below exists to serve this loop. Anything outside it is Stage 2 or later.
+
+4.1  What is Included
+User Onboarding
+Sign in with Google or email via Firebase Authentication. Optional three-question style quiz on first launch (preferred occasions, colour palette, formality comfort) to seed the initial suggestion engine. New users who skip the quiz are shown a default neutral preference set.
+Clothing Item Scanner
+The camera opens in a guided frame that prompts the user to photograph one item at a time. After capture, the image is sent to the Gemini Vision API, which returns the identified garment type (shirt, trouser, dress, shoes, etc.), dominant colours, pattern (solid, check, stripe, floral), and a formality score from 1 to 5. The user sees this result and can correct any field before saving. Items are saved to Firestore with the photo stored in Firebase Storage.
+Digital Closet View
+A three-column photo grid of all scanned items. Users can filter by garment type or colour. Tapping an item opens a detail sheet showing wear history, the AI-identified tags, and options to edit or delete. Items unworn for more than 30 days display a small age badge (e.g. "47d") to draw attention.
+Morning Occasion Picker
+The daily entry point of the app. Four occasion tiles: Work, Date, Casual, and Gym. The app remembers the last selection to reduce friction. Paired with a live weather strip showing the user's city temperature and conditions, pulled from the OpenWeatherMap API.
+AI Outfit Suggestion
+The engine selects up to ten candidate three-piece combinations (top + bottom + shoes) from the closet using rule-based filters: occasion formality match, weather temperature, and a preference for items unworn the longest. The candidate list is then passed to Gemini, which ranks the top three combinations and returns a match score (1–10) and a one-sentence style rationale for the winning combination. Suggestions are cached for 24 hours per occasion to minimise API calls.
+OOTD Card Generator
+Tapping "Share My Look" renders a 1080 x 1080 px PNG card composed entirely within the app. The card shows the three outfit item photos in a flat-lay arrangement, the occasion label, the AI style tip, the current date, and the FitScan wordmark. Free users receive one card template with a watermark. Pro users get three templates and no watermark. The card is exported to the device gallery or shared directly through the Android share sheet.
+Wear Logging
+After receiving a suggestion, users tap "I am wearing this today" to log the outfit. This increments the wear count for each item, records the date, and updates the unworn-item tracking. Wear logs are the foundation of the analytics engine in Stage 2.
+Unworn Item Alerts
+Push notifications via Firebase Cloud Messaging remind users about items that have not been worn in 30 or more days. Example: "Your navy polo hasn't been worn in 34 days — try it today?" These fire once per week per unworn item to avoid notification fatigue.
+Wardrobe Stats (Pro)
+A monthly summary screen available to Pro subscribers: total items owned, percentage worn this month, most-worn items ranked by count, never-worn items, and a category breakdown by garment type. This screen is the clearest reason to upgrade for data-conscious users.
+Freemium Gate
+Free tier: maximum 20 wardrobe items, one outfit suggestion per occasion per day, one OOTD card template with watermark. Pro tier at ₹199 per month: unlimited items, five suggestions per occasion per day, three OOTD templates without watermark, full wardrobe stats, and full wear history.
+
+4.2  What is Excluded from Stage 1
+•	AR or real-time camera try-on — this requires body mesh AI and is a Stage 3 investment.
+•	AI image generation to place clothes on the user's photo — this is a Stage 2 feature using Fashn.ai API.
+•	Social features, following other users, or a community feed.
+•	Shopping recommendations, brand partnerships, or affiliate links.
+•	iOS version — Android-first strategy, iOS launches in Stage 2.
+•	Offline-first mode — internet is required for AI scanning and outfit generation.
+•	Manual item entry without a photo — the scan-first approach is core to the product identity.
+
+5. Technology Stack
+Tech selection principles
+Every technology choice in Stage 1 must satisfy two criteria: (1) it must be free or near-zero cost for the first 500 users, and (2) it must be something a solo developer or small team can operate without DevOps expertise. Firebase is the backbone precisely because it eliminates the need for a separately managed backend server.
+
+5.1  Full Stack Overview
+Layer	Tool / Service	Cost	Why
+Mobile app	Android — Kotlin + Jetpack Compose	Free	Native Android, modern declarative UI, strong community
+Authentication	Firebase Authentication	Free tier	Google + Email sign-in, handles tokens, free for unlimited users
+Database	Firebase Firestore	Free tier	50K reads and 20K writes per day free — sufficient for 500 users
+Image storage	Firebase Storage	Free tier	5 GB storage free — stores all clothing photos
+Clothing AI	Google Gemini Vision API	Free tier	1M tokens/month free — identifies garment type, colour, formality
+Outfit AI	Gemini (text) + Kotlin rules	Free tier	Rule-based pre-filter + Gemini ranks top combos and writes tip
+Weather	OpenWeatherMap API	Free	1,000 calls/day free — city temperature and conditions
+Push notifications	Firebase Cloud Messaging	Free	Unlimited push notifications, no server required
+Analytics	Firebase Analytics	Free	User behaviour, retention, funnels — completely free
+Crash reporting	Firebase Crashlytics	Free	Real-time crash reports grouped by issue type
+Payments	Google Play Billing	Pay per use	15% commission on first $1M revenue — no upfront cost
+Local cache	Room (Android Jetpack)	Free	Offline closet browsing, reduces Firestore read count
+
+5.2  Why Firebase as the Backend
+Firebase is the single best choice for a student-founder building an Android app with zero backend budget. It provides authentication, database, file storage, push notifications, analytics, and crash reporting as a single integrated platform, all on a free tier that comfortably handles the first several hundred users.
+
+The key advantage is that there is no server to provision, configure, or maintain. Firebase Security Rules handle data access control directly. Firestore scales automatically. The Android SDK is first-party and deeply integrated with Kotlin. This means 100% of development time goes into the product — not into infrastructure.
+
+Firebase Service	Used for	Free Tier Limit
+Authentication	Google and email sign-in, session management	Unlimited users
+Firestore	User profiles, wardrobe items, outfits, wear logs	50K reads/day, 20K writes/day, 1 GB
+Storage	Clothing item photos (one per scanned item)	5 GB storage, 1 GB/day download
+Cloud Messaging	Unworn item alerts, morning outfit reminders	Unlimited messages
+Analytics	Screen views, feature usage, retention cohorts	Unlimited events
+Crashlytics	Crash-free session rate, error stack traces	Unlimited crash reports
+
+5.3  Why Gemini Vision API for Clothing Recognition
+Gemini Vision (specifically Gemini 1.5 Flash, the lightweight model) is the correct choice for clothing identification for three reasons. First, it is available at no cost under Google's generous free tier of one million tokens per month, which is more than sufficient for the Stage 1 user base. Second, it requires no model training — it understands clothing descriptions out of the box. Third, it integrates directly with a Google account that a student developer likely already has.
+
+The prompt sent to Gemini for each item photo is structured to return a JSON object containing garment type, colours, pattern, and a formality score. The response is parsed and pre-filled into the editing screen, where the user confirms or corrects before saving. This human-in-the-loop step catches misidentifications and builds user trust.
+
+5.4  Why Kotlin + Jetpack Compose
+Kotlin is the official language for Android development and the only sensible choice for a new Android project in 2024–2026. Jetpack Compose is Google's modern declarative UI toolkit for Android, replacing the legacy XML layout system. It makes building reactive, animated, and consistent UI significantly faster than the older approach, and it is now the standard taught in all current Android documentation and tutorials.
+
+Compose's component model maps naturally to FitScan's UI: the outfit card, closet grid, and occasion picker are all composable units that can be built, tested, and iterated independently. For a small team or solo developer, this is a major productivity advantage.
+
+5.5  Cost Estimate — Stage 1
+Service	Monthly cost at 500 users	Monthly cost at 2,000 users
+Firebase (Firestore + Storage + Auth + FCM)	Free	Free to Blaze plan (~₹200–400)
+Gemini Vision API (clothing scan)	Free (well within 1M token limit)	Free to minimal cost (~₹100)
+OpenWeatherMap API	Free	Free
+Google Play Developer account	₹1,750 one-time fee	Already paid
+Domain name (optional)	~₹800/year	Already paid
+Total monthly	Approximately ₹0	Approximately ₹300–500
+
+Student resources to apply for immediately
+GitHub Student Developer Pack (education.github.com/pack) gives free DigitalOcean credits, a free domain for one year, and access to multiple paid developer tools at no cost. Google for Startups Cloud Program gives $2,000 in Google Cloud credits once the app has users — apply as soon as you have 50 signups.
+
+6. Data Model
+All application data lives in Firebase Firestore. The structure below uses Firestore's document-collection hierarchy. Each user's data is isolated under their user ID, which also serves as the primary access control boundary in Firebase Security Rules.
+
+users/{userId}
+The root document for each registered user. Stores identity information, style preferences collected during onboarding, subscription status, and the city used for weather lookups.
+
+Field	Type	Description
+name	String	Display name from Google or entered during sign-up
+email	String	Authentication email
+city	String	City name for weather API lookups
+stylePreferences	Array	Answers from onboarding quiz: occasions, colours, formality
+subscription	String	"free" or "pro"
+subscriptionExpiry	Timestamp	Expiry date for Pro subscription. Null if free.
+createdAt	Timestamp	Account creation date
+
+users/{userId}/wardrobe/{itemId}
+One document per scanned clothing item. Stores the photo URL, all AI-identified attributes, and live wear tracking data that updates each time the item is logged as worn.
+
+Field	Type	Description
+imageUrl	String	Firebase Storage URL of the clothing photo
+type	String	Garment category: shirt, trouser, dress, shoes, accessory, etc.
+colors	Array	List of identified colours (e.g. ["navy", "white"])
+pattern	String	solid, stripe, check, floral, graphic, or plain
+formalityScore	Number	Integer 1–5 where 1 is casual and 5 is formal
+tags	Array	Additional AI-generated or user-added descriptors
+wearCount	Number	Total times this item has been logged as worn
+lastWornDate	Timestamp	Date of most recent wear log. Null if never worn.
+addedAt	Timestamp	Date the item was scanned and added
+isActive	Boolean	False if the user has soft-deleted the item
+
+users/{userId}/outfits/{outfitId}
+One document per AI-generated outfit suggestion that the user has viewed. Stores the item combination, AI metadata, and whether the outfit was ultimately worn.
+
+Field	Type	Description
+itemIds	Array	List of three wardrobe item IDs in this combination
+occasion	String	The occasion selected when this outfit was generated
+matchScore	Number	AI-assigned compatibility score from 1 to 10
+styleTip	String	One-sentence style rationale from Gemini
+generatedAt	Timestamp	When this outfit was generated
+worn	Boolean	True if the user logged this outfit as worn
+sharedAt	Timestamp	Timestamp if the OOTD card was exported. Null otherwise.
+
+7. Development Milestones
+The following sprint plan assumes a solo developer working 3–4 focused hours per day. Each sprint is one to two weeks. The critical path runs through Sprints 1–4 — completing those delivers a shippable product. Sprints 5–7 add polish and monetisation.
+
+Sprint	Deliverable	Duration
+Sprint 1	Android project setup with Kotlin and Jetpack Compose. Firebase project configured. Authentication screens (Google sign-in + email). Bottom navigation scaffold. Style quiz screens.	2 weeks
+Sprint 2	Camera integration using CameraX. Gemini Vision API connected for clothing identification. Wardrobe item data model and Firestore writes. Closet grid screen with filter chips.	2 weeks
+Sprint 3	Occasion picker screen. OpenWeatherMap API integration. Rule-based outfit matching engine. Gemini ranking call. Outfit suggestion card UI with match score and style tip.	2 weeks
+Sprint 4	OOTD card bitmap composition and PNG export. Android share sheet integration. Wear logging. Unworn item badges on closet grid. 24-hour suggestion caching with Room.	2 weeks
+Sprint 5	Free tier limits (20 item cap, 1 suggestion/day). Paywall screen. Google Play Billing integration. Pro feature unlock (unlimited items, all templates, stats screen).	1 week
+Sprint 6	Firebase Cloud Messaging push notifications. Wardrobe stats screen for Pro users. User profile and settings screen. Notification preference controls.	1 week
+Sprint 7	QA and bug fixing using Crashlytics data. Performance profiling and cold start optimisation. Play Store listing preparation (screenshots, description, privacy policy). Firebase App Distribution beta.	1 week
+
+Minimum shippable product
+After Sprint 4 the app is ready for a soft launch with friends and college contacts. Do not wait for Sprint 7 to get your first 50 users. Real user feedback from Sprint 5 onwards is more valuable than any additional feature built in isolation.
+
+8. Risks & Mitigations
+Risk	Likelihood	Impact	Mitigation
+Gemini misidentifies clothing items	Medium	High	User always confirms AI result before saving. Build a correction flow that feels fast, not like error recovery.
+Firebase free tier exceeded before revenue	Low	High	Implement aggressive local caching with Room. Set Firebase budget alert at ₹500. The free tier comfortably handles 500 users.
+Low day-2 retention	Medium	Very High	The morning push notification is non-negotiable. Implement a daily streak counter visible on the home screen from Sprint 1.
+Play Store rejection at submission	Low	Medium	Review Play Store policies before building. Use Firebase App Distribution for beta testing before submitting.
+OOTD cards not shared (growth engine fails)	Medium	High	Test card designs with 10 real users before Sprint 4 ships. The card must look good enough that people want to share it unprompted.
+
+9. Stage Roadmap
+FitScan is designed as a four-stage product. Stage 1 delivers the core loop at zero infrastructure cost. Each subsequent stage adds a higher-fidelity visualisation layer as the business generates revenue to fund it.
+
+Stage	Key Addition	Cost Estimate	Trigger
+Stage 1 (Now)	Flat-lay outfit cards, AI suggestions, wear tracking	~₹0/month	Launch immediately
+Stage 2 (Month 4–6)	Virtual try-on: user photo + clothing via Fashn.ai API	~₹1,500/month	50 paying Pro users
+Stage 3 (Month 8–12)	AR overlay using Google ML Kit body pose detection	~₹5,000/month	300 paying Pro users
+Stage 4 (Funded)	Full 3D body mesh AR, Snap Camera Kit, 3D clothing models	₹10L+ investment	Seed funding secured
+
+End of Document  —  FitScan Stage 1 PR
